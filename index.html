@@ -87,6 +87,9 @@ select option{background:var(--surface-solid);color:var(--tx)}
 .f b{font-weight:400;white-space:nowrap}.f span{flex:1;border-bottom:.3mm dotted #000;text-align:center;font-weight:400;min-height:1.4em}
 .ft{margin-top:auto;align-self:flex-end;text-align:center;margin-left:calc(var(--w)*.04)}
 .ttl.tf1{border:calc(var(--w)*.01) solid #000}.ttl.tf3{border:calc(var(--w)*.01) solid #000;border-radius:calc(var(--w)*.035)}.ttl.tf0{border:0;border-top:calc(var(--w)*.007) solid #000;border-bottom:calc(var(--w)*.007) solid #000}
+.ttl.tf4{border:calc(var(--w)*.008) solid #000;box-shadow:inset 0 0 0 calc(var(--w)*.005) #fff,inset 0 0 0 calc(var(--w)*.007) #000,inset 0 0 0 calc(var(--w)*.012) #fff,inset 0 0 0 calc(var(--w)*.014) #000}
+.ttl.tf6{position:relative;border:calc(var(--w)*.009) solid #000;border-radius:calc(var(--w)*.04)}.ttl.tf6::after{content:"";position:absolute;inset:calc(var(--w)*.005);border:calc(var(--w)*.002) solid #000;border-radius:calc(var(--w)*.027)}
+.ttl.tf7{border:calc(var(--w)*.003) solid #000;background:linear-gradient(#000,#000) left top/calc(var(--w)*.06) calc(var(--w)*.008) no-repeat,linear-gradient(#000,#000) left top/calc(var(--w)*.008) calc(var(--w)*.035) no-repeat,linear-gradient(#000,#000) right top/calc(var(--w)*.06) calc(var(--w)*.008) no-repeat,linear-gradient(#000,#000) right top/calc(var(--w)*.008) calc(var(--w)*.035) no-repeat,linear-gradient(#000,#000) left bottom/calc(var(--w)*.06) calc(var(--w)*.008) no-repeat,linear-gradient(#000,#000) left bottom/calc(var(--w)*.008) calc(var(--w)*.035) no-repeat,linear-gradient(#000,#000) right bottom/calc(var(--w)*.06) calc(var(--w)*.008) no-repeat,linear-gradient(#000,#000) right bottom/calc(var(--w)*.008) calc(var(--w)*.035) no-repeat;background-origin:border-box}
 .cert.dw1 .f span{text-shadow:calc(var(--w)*.00028) 0 0 #000,calc(var(--w)*-.00028) 0 0 #000}.cert.dw2 .f span{font-weight:700}
 .cert{position:relative}.cert[class*=" fr"]{padding:calc(var(--w)*.06)}
 .cert[class*=" fr"]::before{content:"";position:absolute;top:calc(var(--w)*.025);right:calc(var(--w)*.025);bottom:calc(var(--w)*.025);left:calc(var(--w)*.025);pointer-events:none;border:calc(var(--w)*.005) solid #000}
@@ -360,12 +363,13 @@ window.onerror=function(m,u,l){var d=document.getElementById('err');if(!d){d=doc
 /* ===== 1) الإعدادات والبيانات الأولية ===== */
 const SEED=[];
 const EFONTS={'':['افتراضي (أندلس / خط النظام)',"Andalus,'Traditional Arabic',Amiri,'Noto Naskh Arabic',serif"],dj:['ديجافو سانس (واضح بدون زخرفة)',"'SC DejaVu',sans-serif"],fs:['فري سيريف (نسخ تقليدي)',"'SC FreeSerif',serif"]};
-const PFR=[['','بدون إطار'],['fr1','خط رفيع'],['fr2','مزدوج'],['fr3','سميك'],['fr4','ثلاثي'],['fr5','منقّط'],['fr6','مستدير الزوايا'],['fr7','زوايا مزخرفة'],['fr8','نقوش مائلة']];
+const PFR=[['fr6','مستدير الزوايا'],['fr7','زوايا مزخرفة'],['fr4','ثلاثي']];
+const pfv=()=>/^fr[467]$/.test(S.pframe)?S.pframe:'fr4',tfv=()=>/^tf[467]$/.test(S.tframe)?S.tframe:'tf4';
 const DWT=[['0','عادي'],['1','متوسط'],['2','سميك']];
-const TFR=[['tf2','مزدوج'],['tf1','مفرد سميك'],['tf0','خطان فقط (أعلى وأسفل)']];
+const TFR=[['tf6','مستدير الزوايا'],['tf7','زوايا مزخرفة'],['tf4','ثلاثي']];
 const AUTHOR='م مســعـــــودي'; /* اسم المُعِدّ: عدّله من هنا */
 const PUBLIC=true; /* true في النسخة العامة: تطلب اسم المؤسسة عند أول تشغيل */
-const DEF={min:'وزارة التربية الوطنية',dir:'',school:'',town:'',boss:'المدير',year:new Date().getFullYear(),next:1,paper:'a4x2',ps:25,pframe:'',tframe:'tf2',dwt:'0'};
+const DEF={min:'وزارة التربية الوطنية',dir:'',school:'',town:'',boss:'المدير',year:new Date().getFullYear(),next:1,paper:'a4x2',ps:25,pframe:'fr4',tframe:'tf4',dwt:'0'};
 /* الحقول: [المفتاح، العنوان، النوع] — أضف حقلاً جديداً هنا ليظهر في الجدول والنموذج والتصدير */
 const F=[['no','الرقم','number'],['last','اللقب'],['first','الإسم'],['birth','تاريخ الميلاد','date'],['place','مكان الميلاد'],['level','المستوى'],['year','السنة الدراسية'],['exit','تاريخ الخروج','date'],['reg','رقم التسجيل'],['issued','تاريخ الإنجاز','date'],['cno','رقم الشهادة']];
 const PAPERS={a4x2:{s:'A4 landscape',w:297,h:210,n:2,cw:148.5},a4:{s:'A4 portrait',w:210,h:297,n:1,cw:210},a5:{s:'A5 portrait',w:148,h:210,n:1,cw:148}};
@@ -460,8 +464,8 @@ function openTrash(){const tr=S.trash||[];
  const te=o.querySelector('#te');if(te)te.onclick=()=>ask('سيُحذف ما في السلة نهائياً مع صور كشف النقاط الخاصة به. متابعة؟',()=>{(S.trash||[]).forEach(x=>DB.del(x.id));S.trash=[];save();o.remove();toast('تم تفريغ السلة')},'تفريغ')}
 
 /* ===== 4) الشهادة والطباعة ===== */
-function cert(r,no,w,date){return `<div class="cert ${S.pframe||''} dw${S.dwt||0}" style="--w:${w}mm;font-family:${FF()}"><div class="c k1">الجمهورية الجزائرية الديمقراطية الشعبية</div><div class="c k1">${esc(S.min)}</div>
-<div class="inst k2"><div>${esc(S.dir)}</div><div>${esc(S.school)}</div></div><div class="no k2">الرقم : <bdi dir="ltr">${esc(no)}</bdi></div><div class="ttl ${S.tframe||'tf2'}">شهادة مدرسية</div>
+function cert(r,no,w,date){return `<div class="cert ${pfv()} dw${S.dwt||0}" style="--w:${w}mm;font-family:${FF()}"><div class="c k1">الجمهورية الجزائرية الديمقراطية الشعبية</div><div class="c k1">${esc(S.min)}</div>
+<div class="inst k2"><div>${esc(S.dir)}</div><div>${esc(S.school)}</div></div><div class="no k2">الرقم : <bdi dir="ltr">${esc(no)}</bdi></div><div class="ttl ${tfv()}">شهادة مدرسية</div>
 <div class="c k1 s">يشهد مدير المؤسسة أن التلميذ (ة):</div>
 <div class="f"><b>اللقب :</b><span>${esc(r.last)}</span><b>الإسم :</b><span>${esc(r.first)}</span></div>
 <div class="f"><b>المولود في :</b><span dir="ltr">${fd(r.birth)}</span><b>بـ :</b><span>${esc(r.place)}</span></div>
@@ -473,7 +477,7 @@ const sheet=(r,no,date,p)=>{const P=PAPERS[p];return `<div class="sheet" style="
 
 function openPrint(r){const o=modal(`<h2>معاينة قبل الطباعة — ${esc(r.last+' '+r.first)}</h2><div class="fg">
  <label>حجم الورق<select id="pp">${Object.entries({a4x2:'نسختان A5 (على ورقة A4 أفقية)',a5:'نسخة A5',a4:'نسخة A4'}).map(([k,v])=>`<option value="${k}" ${k==S.paper?'selected':''}>${v}</option>`).join('')}</select></label>
- <label>رقم الشهادة<input id="pn" dir="ltr" value="${S.year} / ${S.next}"></label><label>تاريخ الإصدار<input id="pd" type="text" dir="ltr" inputmode="numeric" maxlength="10" placeholder="2000/12/30" data-date value="${fd(today())}"></label></div><details class="adv"><summary>خيارات متقدمة: الخط والإطار والسماكة</summary><div class="fg" style="margin-top:10px"><label>الخط<select id="pfnt">${optH(fontList(),S.font)}</select></label><label>إطار الصفحة<select id="pfr">${optH(PFR,S.pframe)}</select></label><label>سماكة البيانات<select id="pdw">${optH(DWT,S.dwt)}</select></label></div></details>${r.issued?`<p class="warn">سبق إصدار شهادة لهذا التلميذ بتاريخ <b dir="ltr">${fd(r.issued)}</b>${r.cno?' (رقم '+esc(r.cno)+')':''}. إن كانت هذه نسخة إضافية فلن تُسجَّل كإصدار جديد.</p>`:''}
+ <label>رقم الشهادة<input id="pn" dir="ltr" value="${S.year} / ${S.next}"></label><label>تاريخ الإصدار<input id="pd" type="text" dir="ltr" inputmode="numeric" maxlength="10" placeholder="2000/12/30" data-date value="${fd(today())}"></label></div><details class="adv"><summary>خيارات متقدمة: الخط والإطار والسماكة</summary><div class="fg" style="margin-top:10px"><label>الخط<select id="pfnt">${optH(fontList(),S.font)}</select></label><label>إطار الصفحة<select id="pfr">${optH(PFR,pfv())}</select></label><label>سماكة البيانات<select id="pdw">${optH(DWT,S.dwt)}</select></label></div></details>${r.issued?`<p class="warn">سبق إصدار شهادة لهذا التلميذ بتاريخ <b dir="ltr">${fd(r.issued)}</b>${r.cno?' (رقم '+esc(r.cno)+')':''}. إن كانت هذه نسخة إضافية فلن تُسجَّل كإصدار جديد.</p>`:''}
  <div class="pvbox"><div class="pvw" id="pw"></div></div>
  ${location.protocol!='file:'?'<p class="ck">إن لم تفتح نافذة الطباعة هنا، افتح ملف التطبيق على الحاسوب للطباعة والتصدير.</p>':''}<label class="ck"><input type="checkbox" id="rec" ${r.issued?'':'checked'}> بعد الطباعة: سجّل تاريخ الإنجاز في الأرشيف وزِد رقم الشهادة التالي</label>
  <div class="act"><button class="b p" id="go">${ic('print')}طباعة</button><button class="b" data-x>إغلاق</button></div>`,'w');
@@ -558,7 +562,7 @@ function cleanSet(b){const o={};if(!b||typeof b!='object')return o;
  Object.keys(DEF).forEach(k=>{if(!(k in b))return;const v=b[k],d=DEF[k];
   if(typeof d=='number'){const n=parseInt(v);if(!(n>0&&n<100000))return;if(k=='ps'&&[25,50,100].indexOf(n)<0)return;o[k]=n}
   else if(typeof d=='string'){const s=sstr(v,120);
-   if(k=='pframe'&&!/^(fr[1-8])?$/.test(s))return;if(k=='tframe'&&!/^tf[0-3]$/.test(s))return;if(k=='dwt'&&!/^[0-2]$/.test(s))return;if(k=='paper'&&!PAPERS[s])return;o[k]=s}});return o}
+   if(k=='pframe'&&!/^(fr[1-8])?$/.test(s))return;if(k=='tframe'&&!/^tf[0-7]$/.test(s))return;if(k=='dwt'&&!/^[0-2]$/.test(s))return;if(k=='paper'&&!PAPERS[s])return;o[k]=s}});return o}
 let bkScans=null;const rsc=r=>{if(bkScans&&bkScans[r.id]){DB.set(r.id,bkScans[r.id]);r.sc=bkScans[r.id].length}};
 function openIO(){const o=modal(`<h2>الاستيراد والتصدير</h2><div class="io"><button class="b" id="io1">${ic('down')}<span><b>استيراد</b><small>من ملف Excel (‎xlsx / xlsm) أو CSV أو JSON</small></span></button><button class="b" id="io2">${ic('up')}<span><b>تصدير</b><small>Excel (CSV) أو نسخة احتياطية كاملة مع صور كشف النقاط</small></span></button></div><div class="act"><button class="b" data-x>إغلاق</button></div>`);
  o.querySelector('#io1').onclick=()=>{o.remove();$('#file').click()};o.querySelector('#io2').onclick=()=>{o.remove();$('#exp').click()}}
@@ -600,7 +604,7 @@ function checkBackup(){const el=$('#rem'),now=Date.now();
  el.innerHTML=`<b>${ic('up')} نسخة احتياطية</b><br>${S.lastBackup?'مرّ '+days+' يوماً على آخر نسخة احتياطية.':'لم تحفظ نسخة احتياطية بعد.'} بياناتك داخل هذا المتصفح فقط.<div class="act"><button class="b p sm" id="rem1">تصدير الآن</button><button class="b sm" id="rem2">ذكّرني بعد 3 أيام</button></div>`;el.hidden=false;
  $('#rem1').onclick=()=>$('#exp').click();$('#rem2').onclick=()=>{S.remind=Date.now()+3*864e5;save();el.hidden=true}}
 $('#set').onclick=()=>{const L=[['min','الوزارة'],['dir','المديرية'],['school','المؤسسة'],['town','مكان الإصدار'],['boss','صفة الموقّع'],['year','سنة ترقيم الشهادة'],['next','رقم الشهادة التالي']];
- const o=modal(`<h2>الإعدادات</h2><div class="fg">${L.map(l=>`<label>${l[1]}<input name="${l[0]}" value="${esc(S[l[0]])}"></label>`).join('')}<details class="adv"><summary>خيارات الشهادة المتقدمة (الإطارات والخط والسماكة)</summary><div class="fg" style="margin-top:10px"><label>إطار حول الصفحة كاملة<select id="frm">${optH(PFR,S.pframe)}</select></label><label>إطار عنوان «شهادة مدرسية»<select id="tfm">${optH(TFR,S.tframe==='tf3'?'tf1':S.tframe||'tf2')}</select></label><label>خط الشهادة<select id="fnt">${optH(fontList(),S.font)}</select></label><label>سماكة بيانات التلميذ<select id="dwm">${optH(DWT,S.dwt)}</select></label>
+ const o=modal(`<h2>الإعدادات</h2><div class="fg">${L.map(l=>`<label>${l[1]}<input name="${l[0]}" value="${esc(S[l[0]])}"></label>`).join('')}<details class="adv"><summary>خيارات الشهادة المتقدمة (الإطارات والخط والسماكة)</summary><div class="fg" style="margin-top:10px"><label>إطار حول الصفحة كاملة<select id="frm">${optH(PFR,pfv())}</select></label><label>إطار عنوان «شهادة مدرسية»<select id="tfm">${optH(TFR,tfv())}</select></label><label>خط الشهادة<select id="fnt">${optH(fontList(),S.font)}</select></label><label>سماكة بيانات التلميذ<select id="dwm">${optH(DWT,S.dwt)}</select></label>
  <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="b" id="fup">${ic('down')}إضافة خط عربي من جهازك (ttf / otf / woff)</button><button type="button" class="b d" id="fdel">حذف الخط المحمَّل</button></div>
  <p class="ck" style="grid-column:1/-1;margin:0">حمّل أي خط عربي (مثل أميري أو نوتو نسخ) من الإنترنت إلى هاتفك ثم أضفه هنا مرة واحدة، فيُحفظ ويعمل دون إنترنت.</p></div></details></div>
  <div class="act"><button class="b p" id="ok">حفظ</button><button class="b" data-x>إلغاء</button><button class="b" id="pw">${ic('lock')}كلمة المرور</button>${SEED.length?'<button class="b d sp" id="rs">استعادة البيانات الأصلية</button>':''}<button class="b" id="tr">سلة المحذوفات${(S.trash||[]).length?' ('+S.trash.length+')':''}</button><button class="b d" id="cl">حذف كل البيانات</button><button type="button" class="b" id="upd">⟳ تحديث التطبيق</button><button class="b d" id="rst">إعادة ضبط التطبيق بالكامل</button></div>`);
@@ -747,78 +751,53 @@ if(raw)box('إلغاء التشفير','أدخل كلمة مرور التشفي�
 })();
 </script>
 <style>
-#shtW{position:fixed;inset:0;z-index:100000;background:#063a24;display:flex;overflow:auto;font-family:'Cairo',sans-serif}
-#shtW[hidden]{display:none}
-#shtPw{position:absolute;left:8%;right:8%;top:66%;background:#0b3d28;border:2px solid #e2c15a;border-radius:18px;padding:14px;display:grid;gap:10px;text-align:center;box-shadow:0 8px 30px #000a}
-#shtPw[hidden]{display:none}
-#shtPw input,#shtPw button{font-family:'Cairo',sans-serif;font-size:1rem;padding:10px;border-radius:12px;border:1px solid #c9a24a;box-sizing:border-box;width:100%}
-#shtPw input{background:#fff;color:#10291d}#shtPw button{background:linear-gradient(180deg,#f3da8a,#c59b3a);color:#0b3d28;font-weight:700}
-#shtErr{color:#ffd0c8;font-size:.9rem}
-.w-box{position:relative;margin:auto;width:min(100vw,calc(100vh * 756 / 1344));width:min(100vw,calc(100dvh * 756 / 1344));aspect-ratio:756/1344;flex:none;container-type:inline-size}
-.w-box img{display:block;width:100%;height:100%}
-#shtGo{position:absolute;left:11%;top:83.4%;width:78%;height:6.4%;background:transparent;border:0;border-radius:40px;cursor:pointer}
-#shtW{background:linear-gradient(135deg,#071714 0%,#123229 50%,#071816 100%);color:#fff}
-.w-box{margin:auto;width:100%;max-width:480px;box-sizing:border-box;padding:calc(14px + env(safe-area-inset-top,0px)) 6% calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;text-align:center;direction:rtl;position:relative}
-.w-date{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:clamp(.85rem,4.4vw,1.1rem);font-weight:700;color:#fff;border-bottom:0;background:linear-gradient(90deg,transparent,#c9a24a 50%,transparent) bottom center/80% 1.5px no-repeat;padding-bottom:14px}.w-d,.w-tm{display:flex;align-items:center;gap:7px;white-space:nowrap}.w-box .w-date svg{width:23px;height:23px;stroke:#e2c373;stroke-width:2}.w-box .w-tm svg{width:17px;height:17px;position:relative;top:1px}.w-tm{direction:ltr;border:1px solid #c9ad66;border-radius:30px;height:29px;box-sizing:border-box;padding:0 11px;line-height:1;font-variant-numeric:tabular-nums}
-.w-box svg{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}.w-box .g{stroke:#c9ad66}.w-box .m{stroke:#7fcdb0}
-.w-logo svg{width:64px;height:64px}
-.w-box h1{margin:0;font-size:2.6rem;font-weight:800;line-height:1.5;background:linear-gradient(180deg,#efdc9f,#cdb069 55%,#a98a46);-webkit-background-clip:text;background-clip:text;color:transparent}
-.w-box h2{margin:0;font-size:1.25rem}.w-box p{margin:0;color:#d3ddd7;font-size:.95rem}
-.w-card{display:flex;align-items:center;gap:14px;text-align:right;padding:12px 16px;border:1.5px solid transparent;border-radius:22px;background:linear-gradient(145deg,#1b4235 0%,#162f29 60%,#142b26 100%) padding-box,linear-gradient(135deg,#c9ae66,#5c9a83 48%,#c9ae66) border-box;box-shadow:0 10px 22px rgba(0,0,0,.4)}
-.w-card svg{width:36px;height:36px}.w-card b{display:block;font-size:1.02rem}.w-card span{font-size:.85rem;color:#b9c9c1}
-#shtGo{position:static;width:100%;height:auto;flex:none;margin-top:4px;padding:12px;font:700 1.1rem 'Cairo',sans-serif;color:#efdc9f;border:1.5px solid transparent;border-radius:22px;background:linear-gradient(145deg,#1b4235 0%,#162f29 60%,#142b26 100%) padding-box,linear-gradient(135deg,#c9ae66,#5c9a83 48%,#c9ae66) border-box;cursor:pointer}
-.w-by{color:#b99b4d;font-size:.9rem}
-#shtPw{top:auto;bottom:12%;background:#132f23;border:1.5px solid #c9ad66}
-#shtTh{position:absolute;left:6%;top:calc(66px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:12px;border:1px solid #c9ad66;background:none;color:#e2c373;display:grid;place-items:center;cursor:pointer;padding:0}#shtTh svg{width:21px;height:21px;stroke:currentColor;stroke-width:2}#shtTh .moon,:root[data-theme="light"] #shtTh .sun{display:none}:root[data-theme="light"] #shtTh .moon{display:block}
-:root[data-theme="light"] #shtW{background:linear-gradient(160deg,#ffffff,#eaf4ef);color:#0f2922}
-:root[data-theme="light"] :is(#shtTh,.w-by){color:#80641c}:root[data-theme="light"] .w-date{color:#0f2922}:root[data-theme="light"] .w-date svg{stroke:#80641c}
-:root[data-theme="light"] .w-box h1{background-image:linear-gradient(180deg,#a8862f,#7d621c)}:root[data-theme="light"] :is(.w-box p,.w-card span){color:#4b6b61}
-:root[data-theme="light"] :is(.w-card,#shtGo){background:linear-gradient(145deg,#fff,#eef6f2) padding-box,linear-gradient(135deg,#b8943a,#6fb59b 48%,#b8943a) border-box;box-shadow:0 8px 20px rgba(15,41,34,.12)}:root[data-theme="light"] #shtGo{color:#80641c}
 :root[data-theme="light"] body{background:linear-gradient(160deg,#ffffff,#eaf4ef) fixed;--pat-op:0}
 :root[data-theme="light"] .header2 h1 span{background:linear-gradient(180deg,#a8862f,#7d621c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 :root[data-theme="light"] .header2 :is(h1 .ic,.author){color:#80641c}
 :root[data-theme="light"] .topbar{border-bottom:1.5px solid #c9ad66}:root[data-theme="light"] .tb-date{color:#0f2922}:root[data-theme="light"] .tb-time{color:#0f2922;border-color:#c9ad66;background:none}:root[data-theme="light"] .tb-time .ic{color:#80641c}
 :root[data-theme="light"] .circ{background:none;border:1px solid #c9ad66}:root[data-theme="light"] .circ .ic{color:#80641c}
 :root[data-theme="light"] :is(.tile,.hsearch,.hst){border:1.5px solid transparent;background:linear-gradient(145deg,#fff,#eef6f2) padding-box,linear-gradient(135deg,#b8943a,#6fb59b 48%,#b8943a) border-box;box-shadow:0 8px 20px rgba(15,41,34,.12)}
-@media print{#shtW{display:none!important}}
 </style>
 <style>
-#shtW{--k:min(calc(100vw / 864),calc(100vh / 1152));--v:max(var(--k),min(calc(100vh / 1152),calc(var(--k) * 1.35)))}
-#shtW{--k:min(calc(100vw / 864),calc(100dvh / 1152));--v:max(var(--k),min(calc(100dvh / 1152),calc(var(--k) * 1.35)))}
-#shtW,:root[data-theme] #shtW{background:radial-gradient(ellipse at 50% 35%,#184532,#112e23 55%,#0c241b)}
-#shtW .w-box{display:block;position:relative;aspect-ratio:auto;margin:auto;padding:0;width:calc(var(--k)*864);height:calc(var(--v)*1152);max-width:none;min-height:0;flex:none;color:#fff}
-#shtW .w-date{display:contents}
-#shtW .w-tm{position:absolute;left:calc(var(--k)*43);top:calc(var(--v)*71.0 - var(--k)*28.0);width:calc(var(--k)*181);height:calc(var(--k)*56);display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:0;min-width:0;min-height:0;gap:calc(var(--k)*12);border:2px solid #ffffff22;border-radius:calc(var(--k)*30);background:#ffffff12;font-size:calc(var(--k)*27)}
-#shtW .w-d{position:absolute;left:calc(var(--k)*420);top:calc(var(--v)*72.0 - var(--k)*28.0);width:calc(var(--k)*398);height:calc(var(--k)*56);display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:0;min-width:0;min-height:0;justify-content:flex-start;gap:calc(var(--k)*14);font-size:calc(var(--k)*28);white-space:nowrap}
-#shtW .w-date svg{width:calc(var(--k)*32);height:calc(var(--k)*32)}
-#shtW .w-box::before{content:"";position:absolute;left:calc(var(--k)*45);width:calc(var(--k)*774);top:calc(var(--v)*122);height:1px;background:linear-gradient(90deg,transparent,#c9a24a,transparent)}
-#shtW #shtTh{position:absolute;left:calc(var(--k)*43);top:calc(var(--v)*178.0 - var(--k)*30.0);width:calc(var(--k)*60);height:calc(var(--k)*60);display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:0;min-width:0;min-height:0;border:2px solid #ffffff22;border-radius:50%;background:#ffffff10}
-#shtW #shtTh svg{width:calc(var(--k)*32);height:calc(var(--k)*32)}
-#shtW .w-logo{position:absolute;left:calc(var(--k)*345);top:calc(var(--v)*253.0 - var(--k)*87.0);width:calc(var(--k)*174);height:calc(var(--k)*174);display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:0;min-width:0;min-height:0;border:calc(var(--k)*7) solid #d9bd6c;border-radius:50%;box-shadow:0 0 calc(var(--k)*36) #d9bd6c77,inset 0 0 calc(var(--k)*24) #d9bd6c33}
-#shtW .w-logo svg{width:calc(var(--k)*108);height:calc(var(--k)*108);stroke-width:1.6}#shtW .w-logo .m,#shtW .w-logo .g{stroke:#d3bb72}
-#shtW h1{position:absolute;left:0;right:0;top:calc(var(--v)*415);transform:translateY(-50%);font-size:calc(var(--k)*80);line-height:1.6;margin:0;padding:0;white-space:nowrap;text-align:center;font-weight:800}
-#shtW h2{position:absolute;left:0;right:0;top:calc(var(--v)*507);transform:translateY(-50%);font-size:calc(var(--k)*37);line-height:1.6;margin:0;padding:0;white-space:nowrap;text-align:center;}
-#shtW p{position:absolute;left:calc(var(--k)*60);width:calc(var(--k)*744);top:calc(var(--v)*586);transform:translateY(-50%);margin:0;padding:0;font-size:calc(var(--k)*27);line-height:calc(var(--k)*40);color:#aebbb4;text-align:center}
-#shtW .w-card:nth-of-type(3){position:absolute;left:calc(var(--k)*443);top:calc(var(--v)*725.5 - var(--k)*59.5);width:calc(var(--k)*378);height:calc(var(--k)*119);}
-#shtW .w-card:nth-of-type(4){position:absolute;left:calc(var(--k)*43);top:calc(var(--v)*725.5 - var(--k)*59.5);width:calc(var(--k)*378);height:calc(var(--k)*119);}
-#shtW .w-card:nth-of-type(5){position:absolute;left:calc(var(--k)*443);top:calc(var(--v)*866.5 - var(--k)*59.5);width:calc(var(--k)*378);height:calc(var(--k)*119);}
-#shtW .w-card:nth-of-type(6){position:absolute;left:calc(var(--k)*43);top:calc(var(--v)*866.5 - var(--k)*59.5);width:calc(var(--k)*378);height:calc(var(--k)*119);}
-#shtW .w-card{box-sizing:border-box;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;gap:0 calc(var(--k)*14);margin:0;padding:0;min-height:0;border:2px solid #ffffff24;border-radius:calc(var(--k)*20);background:linear-gradient(90deg,transparent,#e8cc74,transparent) top center/55% 2px no-repeat,#ffffff10;box-shadow:0 4px 12px #0003;text-align:center}
-#shtW .w-card div{display:contents}#shtW .w-card svg{width:calc(var(--k)*38);height:calc(var(--k)*38)}#shtW .w-card .m,#shtW .w-card .g{stroke:#d5b962}
-#shtW .w-card:nth-of-type(5) svg{display:none}#shtW .w-card:nth-of-type(5) b{grid-column:1/-1}
-#shtW .w-card b{font-size:calc(var(--k)*27);line-height:1.6;white-space:nowrap}#shtW .w-card span{grid-column:1/-1;font-size:calc(var(--k)*21.5);line-height:1.6;color:#b4c2bb;white-space:nowrap}
-#shtW #shtGo{position:absolute;left:calc(var(--k)*43);top:calc(var(--v)*1008.5 - var(--k)*40.5);width:calc(var(--k)*778);height:calc(var(--k)*81);display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:0;min-width:0;min-height:0;font-size:calc(var(--k)*33);background:#d5b56a;color:#10251b;border:0;border-radius:calc(var(--k)*42);box-shadow:0 0 calc(var(--k)*30) #d5b56a66}
-#shtW .w-by{position:absolute;left:0;right:0;top:calc(var(--v)*1093);transform:translateY(-50%);font-size:calc(var(--k)*26);line-height:1.6;margin:0;padding:0;white-space:nowrap;text-align:center;color:#b99f58}
+#shtW{--k:min(calc(100vw / 390),calc(100vh / 660),1.35px);--k:min(calc(100vw / 390),calc(100dvh / 660),1.35px);--bg:radial-gradient(ellipse at 50% 30%,#0f3d2a,#0a2b1e 55%,#071f16);--t:#fff;--m:#b7c6be;--g:#e2c068;--c:#ffffff0d;--l:#e2c06840;position:fixed;inset:0;z-index:100000;display:flex;overflow:auto;background:var(--bg);color:var(--t);font-family:'Cairo',sans-serif}
+:root[data-theme="light"] #shtW{--bg:linear-gradient(160deg,#fff,#eaf4ef);--t:#0f2922;--m:#4b6b61;--g:#8c6d1f;--c:#fff;--l:#b8943a66}
+#shtW[hidden],#shtPw[hidden]{display:none}
+.w-box{box-sizing:border-box;width:calc(var(--k)*390);margin:auto;padding:calc(var(--k)*10 + env(safe-area-inset-top,0px)) calc(var(--k)*14) calc(var(--k)*10 + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;text-align:center;direction:rtl;line-height:1.55}
+.w-box svg{width:calc(var(--k)*17);height:calc(var(--k)*17);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.w-top{display:flex;align-items:center;gap:calc(var(--k)*7);padding-bottom:calc(var(--k)*11);background:linear-gradient(90deg,transparent,var(--g),transparent) bottom/100% 1px no-repeat}
+.w-date{display:contents}.w-d,.w-tm{display:flex;align-items:center;gap:calc(var(--k)*6);white-space:nowrap;font-weight:700;font-size:calc(var(--k)*13)}
+.w-d{order:-1;margin-inline-end:auto}.w-d svg,.w-tm svg{color:var(--g)}
+.w-tm,#shtTh{box-sizing:border-box;height:calc(var(--k)*31);border:1px solid var(--l);background:var(--c);border-radius:30px}
+.w-tm{order:2;direction:ltr;padding:0 calc(var(--k)*10);font-variant-numeric:tabular-nums}
+#shtTh{order:1;width:calc(var(--k)*31);display:grid;place-items:center;padding:0;color:var(--g);cursor:pointer}
+#shtTh .moon,:root[data-theme="light"] #shtTh .sun{display:none}:root[data-theme="light"] #shtTh .moon{display:block}
+.w-cert{position:relative;margin-top:calc(var(--k)*14);height:calc(var(--k)*170);border:1px solid var(--l);border-radius:calc(var(--k)*12);display:flex;align-items:center;justify-content:center;gap:calc(var(--k)*18);background:repeating-radial-gradient(circle at 0 0,transparent 0 7px,#e2c06812 7px 8px),repeating-radial-gradient(circle at 100% 100%,transparent 0 7px,#e2c06812 7px 8px),linear-gradient(145deg,#2a5541,#143326 55%,#1d4434);box-shadow:0 12px 28px #0007;color:#fff}
+.w-cert::before,.w-cert::after{content:"";position:absolute;inset:calc(var(--k)*9);border:1px solid #d8bb6a99;border-radius:calc(var(--k)*5);pointer-events:none}
+.w-cert::after{inset:calc(var(--k)*14);border-color:#d8bb6a44}
+.w-box h1{margin:0;font-size:calc(var(--k)*41);font-weight:800;line-height:1.5;background:linear-gradient(180deg,#f6e3a1,#d9b85c 55%,#b08c3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.w-box h2{margin:0;font-size:calc(var(--k)*17);font-weight:500;line-height:1.5}
+.w-seal{width:calc(var(--k)*88);flex:none}.w-box .w-seal svg{width:100%;height:auto;stroke:none;filter:drop-shadow(0 4px 8px #0008)}
+.w-box p{margin:calc(var(--k)*10) 0 0;font-size:calc(var(--k)*15.5);color:var(--m)}
+.w-sep{display:flex;align-items:center;justify-content:center;gap:calc(var(--k)*8);color:var(--g);font-size:calc(var(--k)*15);margin:calc(var(--k)*3) 0 calc(var(--k)*7)}
+.w-sep::before,.w-sep::after{content:"";width:calc(var(--k)*75);height:1px;background:linear-gradient(90deg,transparent,var(--g),transparent)}
+.w-grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--k)*10)}
+.w-card{height:calc(var(--k)*106);display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--l);border-radius:calc(var(--k)*13);background:var(--c);box-shadow:0 6px 16px #0003}
+.w-card i{width:calc(var(--k)*46);height:calc(var(--k)*46);border-radius:50%;border:1px solid var(--g);background:#e2c0681f;display:grid;place-items:center;color:var(--g);margin-bottom:calc(var(--k)*4)}
+.w-box .w-card svg{width:calc(var(--k)*24);height:calc(var(--k)*24)}
+.w-card b{font-size:calc(var(--k)*14);white-space:nowrap}.w-card span{font-size:calc(var(--k)*11.5);color:var(--m);white-space:nowrap}
+#shtGo{margin-top:calc(var(--k)*14);height:calc(var(--k)*48);display:flex;align-items:center;justify-content:center;gap:calc(var(--k)*9);border:0;border-radius:40px;background:linear-gradient(180deg,#f0d47c,#dcb652);color:#0b2a1c;font:800 calc(var(--k)*17) 'Cairo',sans-serif;box-shadow:0 0 20px #e0b95c66;cursor:pointer;flex:none}
+.w-by{margin-top:calc(var(--k)*8);font-size:calc(var(--k)*14);color:var(--g)}
+#shtPw{position:fixed;left:8%;right:8%;bottom:14%;max-width:360px;margin:auto;background:#0f3124;border:1.5px solid #c9ad66;border-radius:18px;padding:14px;display:grid;gap:10px;box-shadow:0 8px 30px #000a;color:#fff}
+#shtPw input,#shtPw button{box-sizing:border-box;width:100%;font:1rem 'Cairo',sans-serif;padding:10px;border-radius:12px;border:1px solid #c9a24a}
+#shtPw input{background:#fff;color:#10291d}#shtPw button{background:linear-gradient(180deg,#f3da8a,#c59b3a);color:#0b3d28;font-weight:700}
+#shtErr{color:#ffd0c8;font-size:.9rem}
 </style>
-<div id="shtW"><div class="w-box"><div class="w-date" id="shtDate"><span class="w-d"><svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4M8 15h2M14 15h2"/></svg><span></span></span><span class="w-tm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span></span></span></div>
-<button type="button" id="shtTh" aria-label="تبديل الوضع الليلي والنهاري"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
-<div class="w-logo"><svg class="" viewBox="0 0 24 24"><path class="g" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6M14 3l5 5v3M14 3v5h5M8 12h5M8 16h3"/><circle class="m" cx="17" cy="16" r="3"/><path class="m" d="m15.5 18.7-.5 3.3 2-1 2 1-.5-3.3"/></svg></div><h1>شهادتي</h1>
-<h2>أهلاً بك في فضاء شهادتي الرقمي</h2><p>منصتك الذكية لاستخراج، طباعة، وأرشفة وثائقك المدرسية<br>بكل أمان</p>
-<div class="w-card"><svg class="" viewBox="0 0 24 24"><path class="g" d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/><path class="m" d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><b>أمان وخصوصية تامة</b><span>قفل بكلمة مرور ونسخ مشفّرة</span></div></div>
-<div class="w-card"><svg class="" viewBox="0 0 24 24"><path class="g" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><b>استخراج فوري في ثوانٍ</b><span>معاينة وطباعة مباشرة</span></div></div>
-<div class="w-card"><svg class="" viewBox="0 0 24 24"><path class="g" d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><path class="m" d="M7 14h10v7H7z"/></svg><div><b>طباعة الشهادة وكشف النقاط</b><span>متوافق مع مقاسات A4 و A5</span></div></div>
-<div class="w-card"><svg viewBox="0 0 24 24"><path class="g" d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg><div><b>أرشفة ذكية ومنظمة</b><span>حفظ واسترجاع السجلات بسهولة</span></div></div>
-<button type="button" id="shtGo">تسجيل الدخول</button>
+<div id="shtW"><div class="w-box">
+<div class="w-top"><div class="w-date" id="shtDate"><span class="w-d"><svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4M8 15h2M14 15h2"/></svg><span></span></span><span class="w-tm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span></span></span></div><button type="button" id="shtTh" aria-label="تبديل الوضع الليلي والنهاري"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
+<div class="w-cert"><div><h1>شهادتي</h1><h2>أهلاً بك في فضاء<br>شهادتي الرقمي</h2></div><div class="w-seal"><svg viewBox="0 0 100 124" aria-hidden="true"><path fill="#c79f45" d="M28 72 14 116l18-6 11 13 12-45zM72 72l14 44-18-6-11 13-12-45z"/><circle cx="50" cy="48" r="44" fill="#d7b257" stroke="#f6e3a1" stroke-width="6" style="stroke:#f6e3a1;stroke-dasharray:6 3"/><circle cx="50" cy="48" r="32" fill="#e8c971" style="stroke:#a9852f;stroke-width:2"/><path fill="none" style="stroke:#3f4a24;stroke-width:3" d="M58 44V34l-7-7H35v40h17M51 27v8h7M41 42h11M41 50h7"/><circle cx="60" cy="55" r="7" fill="none" style="stroke:#3f4a24;stroke-width:3"/><path fill="none" style="stroke:#3f4a24;stroke-width:3" d="m56 61-2 10 6-3 6 3-2-10"/></svg></div></div>
+<p>منصتك الذكية لاستخراج، طباعة، وأرشفة وثائقك<br>المدرسية بكل أمان</p><div class="w-sep">✦</div>
+<div class="w-grid"><div class="w-card"><i><svg class="" viewBox="0 0 24 24"><path class="g" d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/><path class="m" d="m8.5 12 2.5 2.5 4.5-5"/></svg></i><b>أمان وخصوصية تامة</b><span>قفل بكلمة مرور ونسخ مشفّرة</span></div><div class="w-card"><i><svg class="" viewBox="0 0 24 24"><path class="g" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><b>استخراج فوري في ثوانٍ</b><span>معاينة وطباعة مباشرة</span></div><div class="w-card"><i><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 11h6M9 14h6M9 17h3"/></svg></i><b>طباعة الشهادة وكشف النقاط</b><span>متوافق مع مقاسات A4 و A5</span></div><div class="w-card"><i><svg viewBox="0 0 24 24"><path class="g" d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg></i><b>أرشفة ذكية ومنظمة</b><span>حفظ واسترجاع السجلات بسهولة</span></div></div>
+<button type="button" id="shtGo">تسجيل الدخول <svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M15 12H4M9 7l-5 5 5 5"/></svg></button>
 <div class="w-by">من إعداد : م مســعـــــودي</div>
 <form id="shtPw" hidden novalidate><input id="shtIn" type="password" placeholder="كلمة المرور" aria-label="كلمة المرور" autocomplete="current-password"><button>دخول</button><span id="shtErr" role="alert"></span></form></div></div>
 <script>
