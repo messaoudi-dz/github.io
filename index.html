@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0D1B18"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="شهادتي">
+<meta name="theme-color" content="#0a2b1e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="شهادتي">
 
-<link rel="manifest" href="manifest.webmanifest?v=4">
+<link rel="manifest" href="manifest.webmanifest?v=6">
 <title>شهادتي</title>
 <meta name="claude:search" content="تطبيق عربي لاستخراج الشهادات المدرسية: إدارة بيانات التلاميذ ومعاينة الشهادة وطباعتها مع سجل للشهادات المنجزة. Arabic school certificate generator.">
 <style>/* ===== 1) الألوان والمتغيرات (الوضع النهاري والليلي) — عدّلها من هنا ===== */
@@ -785,7 +785,7 @@ $('#lf').onsubmit=e=>{e.preventDefault();if(okPw($('#lp').value)){UNLOCKED=true;
 function boot(){showView('home');applyMode();start()}
 
 /* ===== 9) الوضع الليلي/النهاري ===== */
-function applyTheme(m){document.documentElement.setAttribute('data-theme',m);const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',m=='dark'?'#0D1B18':'#F4F8F6');$('#theme').innerHTML=ic(m=='dark'?'sun':'moon');$('#theme').title=m=='dark'?'الوضع النهاري':'الوضع الليلي'}
+function applyTheme(m){document.documentElement.setAttribute('data-theme',m);const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',m=='dark'?'#0a2b1e':'#F4F8F6');$('#theme').innerHTML=ic(m=='dark'?'sun':'moon');$('#theme').title=m=='dark'?'الوضع النهاري':'الوضع الليلي'}
 $('#theme').onclick=()=>{const m=document.documentElement.getAttribute('data-theme')=='dark'?'light':'dark';applyTheme(m);try{localStorage.setItem('sc_theme',m)}catch(e){}};
 applyTheme(document.documentElement.getAttribute('data-theme')||'dark');
 boot();
