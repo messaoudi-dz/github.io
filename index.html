@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a2b1e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="شهادتي">
+<meta name="theme-color" content="#0D1B18"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="شهادتي">
 
-<link rel="manifest" href="manifest.webmanifest?v=6">
+<link rel="manifest" href="manifest.webmanifest?v=4">
 <title>شهادتي</title>
 <meta name="claude:search" content="تطبيق عربي لاستخراج الشهادات المدرسية: إدارة بيانات التلاميذ ومعاينة الشهادة وطباعتها مع سجل للشهادات المنجزة. Arabic school certificate generator.">
 <style>/* ===== 1) الألوان والمتغيرات (الوضع النهاري والليلي) — عدّلها من هنا ===== */
@@ -348,6 +348,29 @@ input.sel,#selall{width:18px;height:18px;accent-color:var(--ink)}
 .app .login-card{max-width:520px}
 :root .md.stg.stg{max-width:100%}
 }
+
+/* ===== الموسم الدراسي ===== */
+.season{display:flex;align-items:center;gap:8px;min-width:0;height:56px;padding:0 12px;cursor:pointer;border:1.5px solid transparent;border-radius:16px;background:linear-gradient(var(--surface-solid),var(--surface-solid)) padding-box,linear-gradient(135deg,#c9ae66,#5c9a83 48%,#c9ae66) border-box}
+.season .ic{width:22px;height:22px;color:#c9ad66}
+.season select{flex:1;min-width:0;height:100%;border:0;background:transparent;color:var(--tx);font-weight:700;font-size:.95rem;cursor:pointer;outline:none}
+.season:focus-within{outline:3px solid #38bdf8;outline-offset:2px}
+.hseason{margin:14px 6% 0}
+@media(min-width:761px){.app .hseason{margin-inline:20px}}
+#students .season{grid-column:span 1;order:1;padding:0 8px;gap:5px}
+#students .search-box{grid-column:span 2;order:1}
+#students #add{order:0}
+/* ===== تساوي البحث والموسم ===== */
+#hfind{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 6% 10px}
+#hfind .hseason,#hfind .hsearch{margin:0;min-width:0}
+#hfind .season,#hfind .hsearch{height:56px}
+#hfind .hsearch{padding:0 10px;gap:6px}
+#students .controls-section{grid-template-columns:repeat(6,minmax(0,1fr))}
+#students .season,#students .search-box{grid-column:span 3;height:56px}
+#students .search-box input{height:100%;min-height:0}
+#students :is(#reg,#bp,#exp){grid-column:span 2}
+#students #bx{grid-column:1/-1}
+.season select,#hfind input{font-size:.9rem}
+@media(min-width:761px){.app #hfind{margin-inline:20px}}
 </style>
 
 <script>try{var __t=localStorage.getItem('sc_theme');if(__t)document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
@@ -379,7 +402,8 @@ window.onerror=function(m,u,l){var d=document.getElementById('err');if(!d){d=doc
    <button class="tile gold" id="imp"><span class="ti"><i data-i="tray"></i></span><span>الاستيراد والتصدير</span></button>
    <button class="tile" id="set"><span class="ti"><i data-i="cog2"></i></span><span>الإعدادات</span></button>
   </div>
-  <label class="hsearch"><i data-i="search"></i><input id="hq" type="search" placeholder="البحث بالاسم أو اللقب..." aria-label="بحث عن تلميذ" autocomplete="off"></label>
+  <div id="hfind" hidden><div class="hseason"><label class="season"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg><select id="hsn" aria-label="الموسم الدراسي"></select></label></div>
+   <label class="hsearch"><i data-i="search"></i><input id="hq" type="search" placeholder="البحث بالاسم أو اللقب..." aria-label="بحث عن تلميذ" autocomplete="off"></label></div>
   <div class="hstats"><div class="hst"><i data-i="users"></i><b id="hs2">0</b><span>تلميذ</span></div><div class="hst"><i data-i="check"></i><b id="hs1">0</b><span>منجزة</span></div></div>
   <div class="remind" id="rem" hidden></div>
   <div id="hres"></div>
@@ -389,6 +413,7 @@ window.onerror=function(m,u,l){var d=document.getElementById('err');if(!d){d=doc
    <span class="chips"><span><i data-i="users"></i><b id="n2">0</b> تلميذ</span><span><i data-i="check"></i><b id="n1">0</b> منجزة</span></span></div>
   <div class="controls-section">
    <div class="search-row"><button class="btn-add" id="add"><i data-i="plus"></i> إضافة تلميذ</button>
+    <label class="season"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg><select id="ssn" aria-label="الموسم الدراسي"></select></label>
     <label class="search-box"><i data-i="search"></i><input id="q" type="search" placeholder="البحث بالاسم أو اللقب..." aria-label="بحث"></label>
     <button class="b" id="exp"><i data-i="up"></i>تصدير</button></div>
    <div class="row2"><button class="b p" id="bp" disabled><i data-i="print"></i><span>طباعة المحدد (0)</span></button><button class="b" id="bx" hidden>إلغاء التحديد</button><button class="b" id="reg"><i data-i="doc"></i>سجل الشهادات المنجزة</button></div>
@@ -451,11 +476,22 @@ function toast(m){const t=$('#toast');t.textContent=m;t.style.pointerEvents='non
 const SEL=new Set();
 let q='',sort={k:'no',d:1},pg=1;
 const COLS=F.filter(f=>f[0]!='cno');
-function view(){const t=norm(q);const a=D.filter(r=>!t||norm([r.no,r.last,r.first,r.place,r.level,r.year,r.reg,fd(r.birth)].join(' ')).includes(t));
+/* ===== الموسم الدراسي ===== */
+const ssKey=v=>{const m=dg(v).match(/(\d{4})\D+(\d{4})/);return m?Math.min(m[1],m[2])+'/'+Math.max(m[1],m[2]):''};
+const ssNow=()=>{const d=new Date(),y=d.getFullYear()-(d.getMonth()<8?1:0);return y+'/'+(y+1)};
+let season=null;
+const inS=r=>!season||ssKey(r.year)===season;
+function fillSeasons(){if(season===null)season='';
+ const l=[...new Set([ssNow(),season,...D.map(r=>ssKey(r.year))])].filter(Boolean).sort().reverse();
+ const h='<option value="">كل المواسم</option>'+l.map(k=>`<option value="${k}">${k.replace('/',' / ')}</option>`).join('');
+ ['#hsn','#ssn'].forEach(i=>{const e=$(i);e.innerHTML=h;e.value=season})}
+['#hsn','#ssn'].forEach(i=>$(i).onchange=e=>{season=e.target.value;pg=1;SEL.clear();if($('#students').hidden)renderHome();else render()});
+function view(){const t=norm(q);const hit=r=>!t||norm([r.no,r.last,r.first,r.place,r.level,r.year,r.reg,fd(r.birth)].join(' ')).includes(t);
+ let a=D.filter(r=>inS(r)&&hit(r));if(t&&season&&!a.length)a=D.filter(hit);
  return a.sort((x,y)=>{const u=nz(x[sort.k]),v=nz(y[sort.k]);return (typeof u=='number'&&typeof v=='number'?u-v:String(u).localeCompare(String(v),'ar',{numeric:true}))*sort.d})}
 const cell=(r,f)=>{const k=f[0],v=r[k];if(k=='issued')return v?`<span class="bd ltr">${fd(v)}</span>`:'<span class="mt">لم تُنجز</span>';if(f[2]=='date')return v?`<span class="ltr">${fd(v)}</span>`:'<span class="mt">—</span>';if(k=='no')return`<span class="pill">${esc(v)}</span>`;if(k=='last'||k=='first')return`<b>${esc(v)}</b>`;return esc(v)};
-function render(){const a=view(),n=a.length,pages=Math.max(1,Math.ceil(n/S.ps));pg=Math.min(pg,pages);
- $('#sub').innerHTML='<span>'+esc(S.dir)+'</span><span>'+esc(S.school)+'</span>';$('#n1').textContent=D.filter(r=>r.issued).length;$('#n2').textContent=D.length;
+function render(){fillSeasons();const a=view(),n=a.length,pages=Math.max(1,Math.ceil(n/S.ps));pg=Math.min(pg,pages);
+ $('#sub').innerHTML='<span>'+esc(S.dir)+'</span><span>'+esc(S.school)+'</span>';$('#n1').textContent=D.filter(r=>inS(r)&&r.issued).length;$('#n2').textContent=D.filter(inS).length;
  $('#th').innerHTML='<tr><th><input type="checkbox" id="selall" aria-label="تحديد الكل"></th>'+COLS.map(f=>`<th data-k="${f[0]}" tabindex="0">${f[1]}${sort.k==f[0]?(sort.d>0?' ▲':' ▼'):''}</th>`).join('')+'<th></th></tr>';
  $('#tb').innerHTML=a.slice((pg-1)*S.ps,pg*S.ps).map(r=>'<tr><td data-l="تحديد"><input type="checkbox" class="sel" data-id="'+r.id+'"'+(SEL.has(r.id)?' checked':'')+'></td>'+COLS.map(f=>`<td data-l="${f[1]}">${cell(r,f)}</td>`).join('')+
   `<td class="a"><button class="b sm bl" data-a="p" data-id="${r.id}" title="معاينة وطباعة الشهادة">${ic('eye')}<span class="t">معاينة</span></button><button class="b sm" data-a="s" data-id="${r.id}" title="كشف النقاط (مسح وطباعة)" aria-label="كشف النقاط">${ic('doc')}<span class="t">كشف النقاط</span>${r.sc?`<b class="pill">${r.sc}</b>`:''}</button><button class="b sm" data-a="e" data-id="${r.id}" title="تعديل" aria-label="تعديل">${ic('edit')}<span class="t">تعديل</span></button><button class="b sm d" data-a="x" data-id="${r.id}" title="حذف" aria-label="حذف">${ic('trash')}<span class="t">حذف</span></button></td></tr>`).join('');
@@ -486,6 +522,7 @@ function openForm(r){const n=!r;r=r||{no:Math.max(0,...D.map(x=>+x.no||0))+1};
  const o=modal(`<h2>${n?'إضافة تلميذ':'تعديل بيانات التلميذ'}</h2><form id="fm" novalidate><div class="fg">${F.filter(f=>f[0]!='cno').map(inp).join('')}</div>${dl('dlv','level')}${dl('dly','year')}
  <div class="msg" id="er" role="alert"></div><div class="act"><button class="b p" type="submit">حفظ</button><button type="button" class="b" data-x>إلغاء</button></div></form>`,'w');
  const fm=o.querySelector('#fm');
+ if(n&&season&&!fm.year.value)fm.year.value=season;
  fm.year.onblur=()=>{const m=dg(fm.year.value).match(/(\d{4}).*?(\d{4})/);if(m&&!fm.exit.value)fm.exit.value=Math.max(m[1],m[2])+'/06/30'};
  fm.onsubmit=e=>{e.preventDefault();try{const er=m=>{o.querySelector('#er').textContent=m},v={};
   F.forEach(f=>{if(f[0]!='cno'&&fm[f[0]])v[f[0]]=fm[f[0]].value.replace(/\s+/g,' ').trim()});
@@ -770,22 +807,26 @@ function applyMode(){const e=isEdit();navIcon();setSub();
  if(!e){$('#tb').innerHTML='';$('#pgn').innerHTML='';$('#hres').innerHTML='';$('#hq').value='';document.querySelectorAll('.ov').forEach(o=>o.remove());showView('login');return}
  if(!$('#login-screen').hidden)showView('home');
  if(!$('#students').hidden)render();renderHome();checkBackup()}
-const homeStats=()=>{$('#hs2').textContent=D.length;$('#hs1').textContent=D.filter(r=>r.issued).length};
+const homeStats=()=>{fillSeasons();$('#hs2').textContent=D.filter(inS).length;$('#hs1').textContent=D.filter(r=>inS(r)&&r.issued).length};
 function renderHome(){setSub();homeStats();const t=norm($('#hq').value),box=$('#hres');
- if(t.length<2){box.innerHTML='';return}
- const ws=t.split(' '),a=D.filter(r=>{const h=norm([r.last,r.first,r.no,r.reg].join(' '));return ws.every(w=>h.includes(w))}).slice(0,30);
- box.innerHTML=a.length?a.map(r=>`<div class="rc"><div class="rn"><b>${esc(r.last+' '+r.first)}</b><span>${esc(r.level)}${r.year?' · '+esc(r.year):''}</span></div><button class="b p sm" data-id="${r.id}">${ic('print')}استخراج الشهادة</button></div>`).join(''):'<div class="hint"><p>لا توجد نتائج مطابقة</p></div>'}
+ if($('#hfind').hidden||(!t&&!season)){box.innerHTML='';return}
+ const ws=t?t.split(' '):[],hit=r=>{const h=norm([r.last,r.first,r.no,r.reg].join(' '));return ws.every(w=>h.includes(w))};
+ let a=D.filter(r=>inS(r)&&hit(r));if(ws.length&&!a.length)a=D.filter(hit);
+ const total=a.length;
+ if(!ws.length)a.sort((x,y)=>(x.last+' '+x.first).localeCompare(y.last+' '+y.first,'ar'));a.splice(100);
+ box.innerHTML=a.length?a.map(r=>`<div class="rc"><div class="rn"><b>${esc(r.last+' '+r.first)}</b><span>${esc(r.level)}${r.year?' · '+esc(r.year):''}</span></div><button class="b p sm" data-id="${r.id}">${ic('print')}استخراج الشهادة</button></div>`).join(''):'<div class="hint"><p>لا توجد نتائج مطابقة</p></div>';
+ if(total>100)box.insertAdjacentHTML('afterbegin',`<div class="hint"><p>يظهر 100 من ${total} تلميذ. اكتب الاسم أو اللقب في خانة البحث للوصول إلى غيرهم.</p></div>`)}
 $('#hq').oninput=renderHome;
 $('#hres').onclick=e=>{const b=e.target.closest('button');if(b)openPrint(D.find(x=>x.id==b.dataset.id))};
-$('#t-cert').onclick=()=>{$('#hq').focus();$('#hq').scrollIntoView({behavior:'smooth',block:'center'})};
+$('#t-cert').onclick=()=>{const p=$('#hfind');p.hidden=!p.hidden;if(p.hidden){$('#hq').value=''}renderHome();if(!p.hidden)p.scrollIntoView({behavior:'smooth',block:'center'})};
 $('#t-stud').onclick=()=>{showView('students');render()};
-$('#back').onclick=()=>{showView('home');homeStats()};
+$('#back').onclick=()=>{showView('home');$('#hfind').hidden=true;$('#hq').value='';renderHome()};
 $('#nav').onclick=()=>{if(!S.pw)return openPw(false);if(!isEdit())return;UNLOCKED=false;applyMode();toast('تم قفل التطبيق')};
 $('#lf').onsubmit=e=>{e.preventDefault();if(okPw($('#lp').value)){UNLOCKED=true;$('#lp').value='';$('#le').textContent='';showView('home');applyMode();toast('تم فتح التطبيق')}else{$('#le').textContent='كلمة المرور غير صحيحة';$('#lp').select()}};
 function boot(){showView('home');applyMode();start()}
 
 /* ===== 9) الوضع الليلي/النهاري ===== */
-function applyTheme(m){document.documentElement.setAttribute('data-theme',m);const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',m=='dark'?'#0a2b1e':'#F4F8F6');$('#theme').innerHTML=ic(m=='dark'?'sun':'moon');$('#theme').title=m=='dark'?'الوضع النهاري':'الوضع الليلي'}
+function applyTheme(m){document.documentElement.setAttribute('data-theme',m);const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',m=='dark'?'#0D1B18':'#F4F8F6');$('#theme').innerHTML=ic(m=='dark'?'sun':'moon');$('#theme').title=m=='dark'?'الوضع النهاري':'الوضع الليلي'}
 $('#theme').onclick=()=>{const m=document.documentElement.getAttribute('data-theme')=='dark'?'light':'dark';applyTheme(m);try{localStorage.setItem('sc_theme',m)}catch(e){}};
 applyTheme(document.documentElement.getAttribute('data-theme')||'dark');
 boot();
