@@ -1,9 +1,9 @@
-name: Build Desktop App
+name: Auto Build Desktop App
 
 on:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
 
 jobs:
   build:
@@ -24,9 +24,11 @@ jobs:
           npm install
           npm run build
 
-      - name: Upload to Release
+      - name: Publish Auto Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: latest-build
+          name: تطبيق شهادتي (أحدث نسخة تلقائية)
           files: dist/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
