@@ -20,6 +20,7 @@ function createWindow() {
 
   // تحميل النسخة الحية لتطبيق شهادتي لاستقبال إشعارات التحديث تلقائياً
   win.loadURL('https://github.io').catch(() => {
+
     // في حال عدم وجود إنترنت، يتم فتح النسخة المخزنة داخل التطبيق
     win.loadFile('index.html');
   });
