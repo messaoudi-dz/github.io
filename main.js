@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, shell } = require('electron');
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -7,11 +7,22 @@ function createWindow() {
     icon: 'icon-512.png',
     autoHideMenuBar: true,
     webPreferences: {
-      nodeIntegration: false
+      nodeIntegration: false,
+      contextIsolation: true
     }
   });
 
-  win.loadFile('index.html');
+  // فتح أي روابط خارجية في متصفح المستخدم الافتراضي بأمان
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    shell.openExternal(url);
+    return { action: 'deny' };
+  });
+
+  // تحميل النسخة الحية لتطبيق شهادتي لاستقبال إشعارات التحديث تلقائياً
+  win.loadURL('https://github.io').catch(() => {
+    // في حال عدم وجود إنترنت، يتم فتح النسخة المخزنة داخل التطبيق
+    win.loadFile('index.html');
+  });
 }
 
 app.whenReady().then(createWindow);
