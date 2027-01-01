@@ -1,10 +1,16 @@
 {
-  "name": "my-desktop-app",
-  "version": "1.0.0",
-  "description": "تطبيق سطح مكتب",
+  "name": "shahadati",
+  "version": "1.0.2",
+  "description": "تطبيق شهادتي لسطح المكتب",
   "main": "main.js",
   "scripts": {
     "build": "electron-builder --win portable"
+  },
+  "build": {
+    "productName": "شهادتي",
+    "win": {
+      "icon": "icon-512.png"
+    }
   },
   "devDependencies": {
     "electron": "^33.0.0",
