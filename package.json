@@ -8,6 +8,7 @@
   },
   "build": {
     "productName": "شهادتي",
+    "artifactName": "Shahadati.${ext}",
     "win": {
       "icon": "icon-512.png"
     }
